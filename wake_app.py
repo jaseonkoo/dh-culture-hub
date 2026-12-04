@@ -17,7 +17,7 @@ def find_wake_button(page):
 
 def main():
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(channel="chrome")
         page = browser.new_page()
         page.goto(URL, wait_until="domcontentloaded", timeout=60000)
         page.wait_for_timeout(10000)  # 화면이 뜰 때까지 10초 대기
