@@ -8,12 +8,15 @@ on:
 jobs:
   wake:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install playwright
-      - run: python -m playwright install --with-deps chromium
-      - run: python wake_app.py
+      - name: Install Playwright
+        timeout-minutes: 3
+        run: pip install playwright
+      - name: Wake app
+        timeout-minutes: 4
+        run: python wake_app.py
